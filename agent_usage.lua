@@ -1,5 +1,5 @@
--- Agent Usage: a floating dashboard of your Claude and Codex subscription
--- limits. Loaded from init.lua with require("agent_usage").
+-- Agent Usage: a floating dashboard of your Claude, Codex and Cursor
+-- subscription limits. Loaded from init.lua with require("agent_usage").
 --
 -- Run "Agent Usage" from the command palette. The dashboard asks Codex every
 -- 15 seconds and Claude at most once a minute, and redraws when the pane
@@ -10,6 +10,10 @@
 --         keeps in the macOS keychain. The token goes only to api.anthropic.com.
 --         The request names itself as the Claude Code CLI, because Anthropic
 --         reports limit resets only to Claude Code.
+-- Cursor: asks cursor.com's usage summary, with the sign-in that the Cursor app
+--         keeps in its own settings database. Newer versions of Cursor encrypt
+--         it with a key in the macOS keychain. The token goes only to
+--         cursor.com. Cursor is left out when it has never been set up here.
 -- Codex:  asks Codex's own local app server (`codex app-server`), which uses
 --         Codex's sign-in. If that fails, it falls back to the last report in
 --         Codex's session logs under ~/.codex/sessions.
@@ -52,10 +56,13 @@ local function duration(seconds)
 end
 
 local DAYS = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" }
+local MONTHS = { "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" }
 
--- "Fri 22:00" in local time.
+-- "Fri 22:00" in local time, or "12 Jan" when it is a week or more away.
 local function clock(t)
   local d = os.date("*t", t)
+  if t - os.time() >= 6 * 86400 then return d.day .. " " .. MONTHS[d.month] end
   return string.format("%s %02d:%02d", DAYS[d.wday], d.hour, d.min)
 end
 
@@ -164,9 +171,6 @@ local function claude_usage(token)
   if usage and age < CLAUDE_KEEP then return usage, age, problem end
   return nil, problem
 end
-
-local MONTHS = { "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" }
 
 local function claude()
   local p = { name = "Claude", accent = { 217, 119, 87 }, limits = {}, extras = {} }
@@ -357,6 +361,170 @@ local function codex()
   return p
 end
 
+-- Cursor --------------------------------------------------------------------
+
+-- Prints Cursor's access token. Exit 3: Cursor was never set up here. 4: not
+-- signed in. 5: the keychain wouldn't give up the key that decrypts the token.
+--
+-- Cursor stores the token as Chromium "safe storage": AES-128-CBC with a key
+-- derived by PBKDF2-HMAC-SHA1 (salt "saltysalt", 1003 rounds) from a password
+-- in the keychain, and an IV of sixteen spaces. Perl derives the key because
+-- the system's openssl can't use a nine-byte salt.
+local CURSOR_TOKEN = [[
+DB="$HOME/Library/Application Support/Cursor/User/globalStorage/state.vscdb"
+[ -f "$DB" ] || exit 3
+V=$(/usr/bin/sqlite3 "file:$DB?mode=ro" "select value from ItemTable where key='cursorAuth/accessToken'" 2>/dev/null)
+[ -n "$V" ] || exit 4
+case "$V" in
+  cursor-safe-storage:v1:*)
+    for acct in "Cursor Key" "Cursor"; do
+      CURSOR_SS=$(/usr/bin/security find-generic-password -s "Cursor Safe Storage" -a "$acct" -w 2>/dev/null) || continue
+      export CURSOR_SS
+      K=$(/usr/bin/perl -MDigest::SHA=hmac_sha1 -e '$p=$ENV{CURSOR_SS};$u=hmac_sha1("saltysalt".pack("N",1),$p);$k=$u;for(2..1003){$u=hmac_sha1($u,$p);$k^=$u}print unpack("H32",$k)')
+      T=$(printf '%s' "${V#cursor-safe-storage:v1:}" | /usr/bin/base64 -D | tail -c +4 |
+          /usr/bin/openssl enc -d -aes-128-cbc -K "$K" -iv 20202020202020202020202020202020 2>/dev/null)
+      if [ -n "$T" ]; then printf '%s' "$T"; exit 0; fi
+    done
+    exit 5 ;;
+  *) printf '%s' "$V" ;;
+esac
+]]
+
+local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+-- Decodes base64url text, as a JWT uses.
+local function base64url_decode(text)
+  text = text:gsub("-", "+"):gsub("_", "/"):gsub("=", "")
+  local out, bits, count = {}, 0, 0
+  for i = 1, #text do
+    local v = B64:find(text:sub(i, i), 1, true)
+    if not v then return nil end
+    bits = bits * 64 + (v - 1)
+    count = count + 6
+    if count >= 8 then
+      count = count - 8
+      local byte = math.floor(bits / 2 ^ count)
+      out[#out + 1] = string.char(byte)
+      bits = bits - byte * 2 ^ count
+    end
+  end
+  return table.concat(out)
+end
+
+local function money(cents)
+  return string.format("$%.2f", (cents or 0) / 100)
+end
+
+-- cursor.com is asked at most once a minute. The token is kept in memory, so
+-- the keychain is read once, and a refused keychain isn't asked again for ten
+-- minutes: each ask can put a permission prompt on screen.
+local CURSOR_EVERY, CURSOR_RETRY = 60, 600
+local cursor_token, cursor_blocked_until = nil, 0
+local cursor_last = nil   -- { at, provider }
+
+-- Turns cursor.com's usage summary into the Cursor section.
+local function cursor_from(usage)
+  local p = { name = "Cursor", accent = { 138, 162, 255 }, limits = {}, extras = {} }
+  if usage.membershipType then p.plan = title_case(usage.membershipType) end
+  local starts, ends = parse_iso(usage.billingCycleStart), parse_iso(usage.billingCycleEnd)
+  local window = starts and ends and ends > starts and (ends - starts) or nil
+  local individual = type(usage.individualUsage) == "table" and usage.individualUsage or {}
+  local plan = type(individual.plan) == "table" and individual.plan or {}
+  local function limit(label, pct)
+    if type(pct) == "number" then
+      p.limits[#p.limits + 1] = { label = label, pct = pct, resets_at = ends, window = window }
+    end
+  end
+
+  -- Cursor reports percentages from 0 to 100. Without one, spend against the
+  -- included amount stands in.
+  local total = plan.totalPercentUsed
+  if type(total) ~= "number" and type(plan.used) == "number"
+      and type(plan.limit) == "number" and plan.limit > 0 then
+    total = plan.used / plan.limit * 100
+  end
+  limit("Monthly · all models", total)
+  limit("Monthly · Auto", plan.autoPercentUsed)
+  limit("Monthly · API models", plan.apiPercentUsed)
+  if #p.limits == 0 then p.error = "No usage limits reported" end
+
+  if type(plan.limit) == "number" and plan.limit > 0 then
+    p.extras[#p.extras + 1] = { label = "Included usage",
+      value = money(plan.used) .. " of " .. money(plan.limit) }
+  end
+  local on_demand = individual.onDemand
+  if type(on_demand) == "table" and (on_demand.enabled or (on_demand.used or 0) > 0) then
+    p.extras[#p.extras + 1] = { label = "On-demand usage",
+      value = money(on_demand.used) .. " spent",
+      note = type(on_demand.limit) == "number" and ("limit " .. money(on_demand.limit)) or "no limit" }
+  end
+  return p
+end
+
+local function cursor_fetch()
+  local p = { name = "Cursor", accent = { 138, 162, 255 }, limits = {}, extras = {} }
+
+  if not cursor_token then
+    if os.time() < cursor_blocked_until then
+      p.error = "Allow access to \"Cursor Safe Storage\" in the keychain to read Cursor's sign-in"
+      return p
+    end
+    local r = rex.exec({ "sh", "-c", CURSOR_TOKEN }, { timeout = 15 })
+    if r and r.code == 3 then return nil end
+    if r and r.code == 4 then
+      p.error = "Cursor isn't signed in"
+      return p
+    end
+    if r == nil or not r.ok or r.stdout == "" then
+      cursor_blocked_until = os.time() + CURSOR_RETRY
+      p.error = "Allow access to \"Cursor Safe Storage\" in the keychain to read Cursor's sign-in"
+      return p
+    end
+    cursor_token = r.stdout
+  end
+
+  -- cursor.com takes the token as a session cookie, with the user's ID from
+  -- the token's own `sub` claim in front.
+  local payload = cursor_token:match("^[^.]+%.([^.]+)%.")
+  local claims = payload and rex.json.decode(base64url_decode(payload) or "")
+  local user = type(claims) == "table" and tostring(claims.sub or ""):match("([%w%._-]+)$")
+  if not user then
+    cursor_token = nil
+    p.error = "Couldn't read Cursor's sign-in"
+    return p
+  end
+  if type(claims.exp) == "number" and claims.exp < os.time() + 60 then
+    cursor_token = nil
+    p.error = "Cursor's sign-in has expired. Open Cursor once to renew it."
+    return p
+  end
+
+  -- The cookie is passed on stdin so that it never shows in the process list.
+  local r = rex.exec(
+    { "curl", "-sS", "--max-time", "10", "-K", "-", "https://cursor.com/api/usage-summary" },
+    { timeout = 12, stdin =
+        'header = "Accept: application/json"\n' ..
+        'header = "Cookie: WorkosCursorSessionToken=' .. user .. "%3A%3A" .. cursor_token .. '"\n' })
+  local usage = r and r.ok and rex.json.decode(r.stdout)
+  if type(usage) ~= "table" or usage.error then
+    if r and r.ok then cursor_token = nil end   -- refused: read the sign-in again next time
+    p.error = (r and r.ok) and "Cursor refused the usage check. Open Cursor once to renew its sign-in."
+      or "Couldn't reach cursor.com"
+    return p
+  end
+
+  return cursor_from(usage)
+end
+
+local function cursor()
+  if cursor_last and os.time() - cursor_last.at < CURSOR_EVERY then
+    return cursor_last.provider
+  end
+  local p = cursor_fetch()
+  if p and not p.error then cursor_last = { at = os.time(), provider = p } end
+  return p
+end
+
 -- The last good answer from each provider. When a fetch fails, the dashboard
 -- keeps showing it for up to ten minutes, marked with its age.
 local last_good = {}
@@ -364,10 +532,12 @@ local shown = nil   -- what the dashboard drew last, for redrawing at a new size
 
 local function gather()
   local providers = {}
-  for _, fetch in ipairs{ claude, codex } do
+  for _, fetch in ipairs{ claude, codex, cursor } do
     local p = fetch()
-    local kept = last_good[p.name]
-    if not p.error then
+    local kept = p and last_good[p.name]
+    if not p then
+      -- This provider isn't set up here, so it has no section.
+    elseif not p.error then
       last_good[p.name] = { at = os.time(), data = p }
     elseif kept and os.time() - kept.at < 600 then
       kept.data.stale = "couldn't refresh · showing "
@@ -406,6 +576,16 @@ local function demo()
         { label = "Weekly", pct = 93, window = 7 * 86400, resets_at = now + 3 * 86400 },
       },
       extras = { { label = "Resets available", value = "none" } } },
+    cursor_from{
+      membershipType = "pro",
+      billingCycleStart = os.date("!%Y-%m-%dT%H:%M:%S.000Z", now - 12 * 86400),
+      billingCycleEnd = os.date("!%Y-%m-%dT%H:%M:%S.000Z", now + 18 * 86400),
+      individualUsage = {
+        plan = { used = 950, limit = 2000, totalPercentUsed = 47.5,
+                 autoPercentUsed = 21, apiPercentUsed = 62 },
+        onDemand = { enabled = true, used = 350, limit = 5000 },
+      },
+    },
   }
 end
 
@@ -684,9 +864,9 @@ end
 rex.action{
   name        = "agent_usage",
   title       = "Agent Usage",
-  description = "Show how much of your Claude and Codex subscription limits are used",
+  description = "Show how much of your Claude, Codex and Cursor subscription limits are used",
   category    = "Agents",
-  keywords    = "claude codex limits quota subscription usage",
+  keywords    = "claude codex cursor limits quota subscription usage",
   args        = { print = "boolean?", render = "boolean?", cached = "boolean?",
                   demo = "boolean?",
                   cols = "integer?", rows = "integer?" },

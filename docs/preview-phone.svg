@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="388" height="950" viewBox="0 0 388 950" role="img" aria-label="Agent Usage dashboard preview with sample data">
-<rect width="388" height="950" rx="12" fill="#16161a"/>
-<rect x="0.5" y="0.5" width="387" height="949" rx="12" fill="none" stroke="#2c2c34"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="388" height="1390" viewBox="0 0 388 1390" role="img" aria-label="Agent Usage dashboard preview with sample data">
+<rect width="388" height="1390" rx="12" fill="#16161a"/>
+<rect x="0.5" y="0.5" width="387" height="1389" rx="12" fill="none" stroke="#2c2c34"/>
 <circle cx="20" cy="17" r="5.5" fill="#ff5f57"/><circle cx="38" cy="17" r="5.5" fill="#febc2e"/><circle cx="56" cy="17" r="5.5" fill="#28c840"/>
 <g transform="translate(0,26)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
 <text x="39.2" y="36.0" fill="#ececf0" font-weight="700" xml:space="preserve" textLength="94.6" lengthAdjust="spacingAndGlyphs">Agent Usage</text>
 <circle cx="224.1" cy="31.5" r="4" fill="#6ec882"/>
-<text x="237.0" y="36.0" fill="#8a8a96" xml:space="preserve" textLength="111.8" lengthAdjust="spacingAndGlyphs">live 16:38:18</text>
+<text x="237.0" y="36.0" fill="#8a8a96" xml:space="preserve" textLength="111.8" lengthAdjust="spacingAndGlyphs">live 16:48:08</text>
 <rect x="39.2" y="51.0" width="8.9" height="1" fill="#3e3e48"/>
 <rect x="47.8" y="51.0" width="8.9" height="1" fill="#3e3e48"/>
 <rect x="56.4" y="51.0" width="8.9" height="1" fill="#3e3e48"/>
@@ -83,7 +83,7 @@
 <rect x="323.0" y="149.0" width="8.9" height="5" fill="#3e3e48"/>
 <rect x="331.6" y="149.0" width="8.9" height="5" fill="#3e3e48"/>
 <rect x="340.2" y="149.0" width="8.9" height="5" fill="#3e3e48"/>
-<text x="39.2" y="176.0" fill="#8a8a96" xml:space="preserve" textLength="240.8" lengthAdjust="spacingAndGlyphs">resets in 2h 10m · Fri 18:48</text>
+<text x="39.2" y="176.0" fill="#8a8a96" xml:space="preserve" textLength="240.8" lengthAdjust="spacingAndGlyphs">resets in 2h 10m · Fri 18:58</text>
 <text x="39.2" y="196.0" fill="#6ec882" xml:space="preserve" textLength="146.2" lengthAdjust="spacingAndGlyphs">23 pts under pace</text>
 <text x="39.2" y="236.0" fill="#ececf0" xml:space="preserve" textLength="163.4" lengthAdjust="spacingAndGlyphs">Weekly · all models</text>
 <text x="323.0" y="236.0" fill="#d97757" font-weight="700" xml:space="preserve" textLength="25.8" lengthAdjust="spacingAndGlyphs">62%</text>
@@ -123,7 +123,7 @@
 <rect x="323.0" y="249.0" width="8.9" height="5" fill="#3e3e48"/>
 <rect x="331.6" y="249.0" width="8.9" height="5" fill="#3e3e48"/>
 <rect x="340.2" y="249.0" width="8.9" height="5" fill="#3e3e48"/>
-<text x="39.2" y="276.0" fill="#8a8a96" xml:space="preserve" textLength="232.2" lengthAdjust="spacingAndGlyphs">resets in 2d 5h · Sun 21:38</text>
+<text x="39.2" y="276.0" fill="#8a8a96" xml:space="preserve" textLength="232.2" lengthAdjust="spacingAndGlyphs">resets in 2d 5h · Sun 21:48</text>
 <text x="39.2" y="296.0" fill="#6ec882" xml:space="preserve" textLength="137.6" lengthAdjust="spacingAndGlyphs">6 pts under pace</text>
 <text x="39.2" y="336.0" fill="#ececf0" xml:space="preserve" textLength="111.8" lengthAdjust="spacingAndGlyphs">Weekly · Opus</text>
 <text x="323.0" y="336.0" fill="#f0b446" font-weight="700" xml:space="preserve" textLength="25.8" lengthAdjust="spacingAndGlyphs">81%</text>
@@ -163,7 +163,7 @@
 <rect x="323.0" y="349.0" width="8.9" height="5" fill="#3e3e48"/>
 <rect x="331.6" y="349.0" width="8.9" height="5" fill="#3e3e48"/>
 <rect x="340.2" y="349.0" width="8.9" height="5" fill="#3e3e48"/>
-<text x="39.2" y="376.0" fill="#8a8a96" xml:space="preserve" textLength="232.2" lengthAdjust="spacingAndGlyphs">resets in 2d 5h · Sun 21:38</text>
+<text x="39.2" y="376.0" fill="#8a8a96" xml:space="preserve" textLength="232.2" lengthAdjust="spacingAndGlyphs">resets in 2d 5h · Sun 21:48</text>
 <text x="39.2" y="396.0" fill="#f0b446" xml:space="preserve" textLength="137.6" lengthAdjust="spacingAndGlyphs">13 pts over pace</text>
 <text x="39.2" y="436.0" fill="#ececf0" xml:space="preserve" textLength="137.6" lengthAdjust="spacingAndGlyphs">Resets available</text>
 <text x="340.2" y="436.0" fill="#ececf0" xml:space="preserve" textLength="8.6" lengthAdjust="spacingAndGlyphs">1</text>
@@ -215,7 +215,7 @@
 <rect x="323.0" y="649.0" width="8.9" height="5" fill="#3e3e48"/>
 <rect x="331.6" y="649.0" width="8.9" height="5" fill="#3e3e48"/>
 <rect x="340.2" y="649.0" width="8.9" height="5" fill="#3e3e48"/>
-<text x="39.2" y="676.0" fill="#8a8a96" xml:space="preserve" textLength="240.8" lengthAdjust="spacingAndGlyphs">resets in 4h 20m · Fri 20:58</text>
+<text x="39.2" y="676.0" fill="#8a8a96" xml:space="preserve" textLength="240.8" lengthAdjust="spacingAndGlyphs">resets in 4h 20m · Fri 21:08</text>
 <text x="39.2" y="696.0" fill="#6ec882" xml:space="preserve" textLength="129.0" lengthAdjust="spacingAndGlyphs">1 pt under pace</text>
 <text x="39.2" y="736.0" fill="#ececf0" xml:space="preserve" textLength="51.6" lengthAdjust="spacingAndGlyphs">Weekly</text>
 <text x="323.0" y="736.0" fill="#f05f5f" font-weight="700" xml:space="preserve" textLength="25.8" lengthAdjust="spacingAndGlyphs">93%</text>
@@ -255,50 +255,178 @@
 <rect x="323.0" y="749.0" width="8.9" height="5" fill="#3e3e48"/>
 <rect x="331.6" y="749.0" width="8.9" height="5" fill="#3e3e48"/>
 <rect x="340.2" y="749.0" width="8.9" height="5" fill="#3e3e48"/>
-<text x="39.2" y="776.0" fill="#8a8a96" xml:space="preserve" textLength="232.2" lengthAdjust="spacingAndGlyphs">resets in 3d 0h · Mon 16:38</text>
+<text x="39.2" y="776.0" fill="#8a8a96" xml:space="preserve" textLength="232.2" lengthAdjust="spacingAndGlyphs">resets in 3d 0h · Mon 16:48</text>
 <text x="39.2" y="796.0" fill="#f0b446" xml:space="preserve" textLength="137.6" lengthAdjust="spacingAndGlyphs">36 pts over pace</text>
 <text x="39.2" y="836.0" fill="#ececf0" xml:space="preserve" textLength="137.6" lengthAdjust="spacingAndGlyphs">Resets available</text>
 <text x="314.4" y="836.0" fill="#ececf0" xml:space="preserve" textLength="34.4" lengthAdjust="spacingAndGlyphs">none</text>
-<rect x="39.2" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="47.8" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="56.4" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="65.0" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="73.6" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="82.2" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="90.8" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="99.4" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="108.0" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="116.6" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="125.2" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="133.8" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="142.4" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="151.0" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="159.6" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="168.2" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="176.8" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="185.4" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="194.0" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="202.6" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="211.2" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="219.8" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="228.4" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="237.0" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="245.6" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="254.2" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="262.8" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="271.4" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="280.0" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="288.6" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="297.2" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="305.8" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="314.4" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="323.0" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="331.6" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<rect x="340.2" y="871.0" width="8.9" height="1" fill="#3e3e48"/>
-<text x="39.2" y="896.0" fill="#ececf0" font-weight="700" xml:space="preserve" textLength="8.6" lengthAdjust="spacingAndGlyphs">r</text>
-<text x="47.8" y="896.0" fill="#8a8a96" xml:space="preserve" textLength="94.6" lengthAdjust="spacingAndGlyphs"> refresh   </text>
-<text x="142.4" y="896.0" fill="#ececf0" font-weight="700" xml:space="preserve" textLength="8.6" lengthAdjust="spacingAndGlyphs">q</text>
-<text x="151.0" y="896.0" fill="#8a8a96" xml:space="preserve" textLength="51.6" lengthAdjust="spacingAndGlyphs"> close</text>
-<rect x="257.3" y="884.0" width="2.4" height="15" rx="1" fill="#8a8a96"/>
-<text x="262.8" y="896.0" fill="#8a8a96" xml:space="preserve" textLength="86.0" lengthAdjust="spacingAndGlyphs"> even pace</text>
+<circle cx="43.5" cy="871.5" r="4" fill="#8aa2ff"/>
+<text x="56.4" y="876.0" fill="#ececf0" font-weight="700" xml:space="preserve" textLength="51.6" lengthAdjust="spacingAndGlyphs">Cursor</text>
+<text x="323.0" y="876.0" fill="#8a8a96" xml:space="preserve" textLength="25.8" lengthAdjust="spacingAndGlyphs">Pro</text>
+<text x="39.2" y="916.0" fill="#ececf0" xml:space="preserve" textLength="172.0" lengthAdjust="spacingAndGlyphs">Monthly · all models</text>
+<text x="323.0" y="916.0" fill="#8aa2ff" font-weight="700" xml:space="preserve" textLength="25.8" lengthAdjust="spacingAndGlyphs">48%</text>
+<rect x="39.2" y="929.0" width="8.9" height="5" fill="#4b598c"/>
+<rect x="47.8" y="929.0" width="8.9" height="5" fill="#4f5d93"/>
+<rect x="56.4" y="929.0" width="8.9" height="5" fill="#53629a"/>
+<rect x="65.0" y="929.0" width="8.9" height="5" fill="#5766a1"/>
+<rect x="73.6" y="929.0" width="8.9" height="5" fill="#5b6ba8"/>
+<rect x="82.2" y="929.0" width="8.9" height="5" fill="#5f6fb0"/>
+<rect x="90.8" y="929.0" width="8.9" height="5" fill="#6374b7"/>
+<rect x="99.4" y="929.0" width="8.9" height="5" fill="#6778be"/>
+<rect x="108.0" y="929.0" width="8.9" height="5" fill="#6a7dc5"/>
+<rect x="116.6" y="929.0" width="8.9" height="5" fill="#6e82cc"/>
+<rect x="125.2" y="929.0" width="8.9" height="5" fill="#7286d3"/>
+<rect x="133.8" y="929.0" width="8.9" height="5" fill="#768bdb"/>
+<rect x="142.4" y="929.0" width="8.9" height="5" fill="#7a8fe2"/>
+<rect x="151.0" y="929.0" width="8.9" height="5" fill="#7e94e9"/>
+<rect x="162.7" y="924.0" width="2.4" height="15" rx="1" fill="#ececf0"/>
+<rect x="168.2" y="929.0" width="8.9" height="5" fill="#869df7"/>
+<rect x="176.8" y="929.0" width="8.9" height="5" fill="#8aa2ff"/>
+<rect x="185.4" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="194.0" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="202.6" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="211.2" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="219.8" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="228.4" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="237.0" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="245.6" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="254.2" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="262.8" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="271.4" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="280.0" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="288.6" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="297.2" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="305.8" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="314.4" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="323.0" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="331.6" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="340.2" y="929.0" width="8.9" height="5" fill="#3e3e48"/>
+<text x="39.2" y="956.0" fill="#8a8a96" xml:space="preserve" textLength="215.0" lengthAdjust="spacingAndGlyphs">resets in 18d 0h · 12 Jan</text>
+<text x="39.2" y="976.0" fill="#f0b446" xml:space="preserve" textLength="129.0" lengthAdjust="spacingAndGlyphs">8 pts over pace</text>
+<text x="39.2" y="1016.0" fill="#ececf0" xml:space="preserve" textLength="120.4" lengthAdjust="spacingAndGlyphs">Monthly · Auto</text>
+<text x="323.0" y="1016.0" fill="#8aa2ff" font-weight="700" xml:space="preserve" textLength="25.8" lengthAdjust="spacingAndGlyphs">21%</text>
+<rect x="39.2" y="1029.0" width="8.9" height="5" fill="#4b598c"/>
+<rect x="47.8" y="1029.0" width="8.9" height="5" fill="#54639c"/>
+<rect x="56.4" y="1029.0" width="8.9" height="5" fill="#5d6dad"/>
+<rect x="65.0" y="1029.0" width="8.9" height="5" fill="#6678bd"/>
+<rect x="73.6" y="1029.0" width="8.9" height="5" fill="#6f82cd"/>
+<rect x="82.2" y="1029.0" width="8.9" height="5" fill="#788dde"/>
+<rect x="90.8" y="1029.0" width="8.9" height="5" fill="#8197ee"/>
+<rect x="99.4" y="1029.0" width="8.9" height="5" fill="#8aa2ff"/>
+<rect x="108.0" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="116.6" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="125.2" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="133.8" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="142.4" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="151.0" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="162.7" y="1024.0" width="2.4" height="15" rx="1" fill="#ececf0"/>
+<rect x="168.2" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="176.8" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="185.4" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="194.0" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="202.6" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="211.2" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="219.8" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="228.4" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="237.0" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="245.6" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="254.2" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="262.8" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="271.4" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="280.0" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="288.6" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="297.2" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="305.8" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="314.4" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="323.0" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="331.6" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="340.2" y="1029.0" width="8.9" height="5" fill="#3e3e48"/>
+<text x="39.2" y="1056.0" fill="#8a8a96" xml:space="preserve" textLength="215.0" lengthAdjust="spacingAndGlyphs">resets in 18d 0h · 12 Jan</text>
+<text x="39.2" y="1076.0" fill="#6ec882" xml:space="preserve" textLength="146.2" lengthAdjust="spacingAndGlyphs">19 pts under pace</text>
+<text x="39.2" y="1116.0" fill="#ececf0" xml:space="preserve" textLength="172.0" lengthAdjust="spacingAndGlyphs">Monthly · API models</text>
+<text x="323.0" y="1116.0" fill="#8aa2ff" font-weight="700" xml:space="preserve" textLength="25.8" lengthAdjust="spacingAndGlyphs">62%</text>
+<rect x="39.2" y="1129.0" width="8.9" height="5" fill="#4b598c"/>
+<rect x="47.8" y="1129.0" width="8.9" height="5" fill="#4e5c91"/>
+<rect x="56.4" y="1129.0" width="8.9" height="5" fill="#516097"/>
+<rect x="65.0" y="1129.0" width="8.9" height="5" fill="#54639c"/>
+<rect x="73.6" y="1129.0" width="8.9" height="5" fill="#5766a2"/>
+<rect x="82.2" y="1129.0" width="8.9" height="5" fill="#5a6aa7"/>
+<rect x="90.8" y="1129.0" width="8.9" height="5" fill="#5d6dad"/>
+<rect x="99.4" y="1129.0" width="8.9" height="5" fill="#6071b2"/>
+<rect x="108.0" y="1129.0" width="8.9" height="5" fill="#6374b7"/>
+<rect x="116.6" y="1129.0" width="8.9" height="5" fill="#6678bd"/>
+<rect x="125.2" y="1129.0" width="8.9" height="5" fill="#697bc2"/>
+<rect x="133.8" y="1129.0" width="8.9" height="5" fill="#6c7fc8"/>
+<rect x="142.4" y="1129.0" width="8.9" height="5" fill="#6f82cd"/>
+<rect x="151.0" y="1129.0" width="8.9" height="5" fill="#7286d3"/>
+<rect x="162.7" y="1124.0" width="2.4" height="15" rx="1" fill="#ececf0"/>
+<rect x="168.2" y="1129.0" width="8.9" height="5" fill="#788dde"/>
+<rect x="176.8" y="1129.0" width="8.9" height="5" fill="#7b90e3"/>
+<rect x="185.4" y="1129.0" width="8.9" height="5" fill="#7e94e9"/>
+<rect x="194.0" y="1129.0" width="8.9" height="5" fill="#8197ee"/>
+<rect x="202.6" y="1129.0" width="8.9" height="5" fill="#849bf4"/>
+<rect x="211.2" y="1129.0" width="8.9" height="5" fill="#879ef9"/>
+<rect x="219.8" y="1129.0" width="8.9" height="5" fill="#8aa2ff"/>
+<rect x="228.4" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="237.0" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="245.6" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="254.2" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="262.8" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="271.4" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="280.0" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="288.6" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="297.2" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="305.8" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="314.4" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="323.0" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="331.6" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<rect x="340.2" y="1129.0" width="8.9" height="5" fill="#3e3e48"/>
+<text x="39.2" y="1156.0" fill="#8a8a96" xml:space="preserve" textLength="215.0" lengthAdjust="spacingAndGlyphs">resets in 18d 0h · 12 Jan</text>
+<text x="39.2" y="1176.0" fill="#f0b446" xml:space="preserve" textLength="137.6" lengthAdjust="spacingAndGlyphs">22 pts over pace</text>
+<text x="39.2" y="1216.0" fill="#ececf0" xml:space="preserve" textLength="120.4" lengthAdjust="spacingAndGlyphs">Included usage</text>
+<text x="219.8" y="1216.0" fill="#ececf0" xml:space="preserve" textLength="129.0" lengthAdjust="spacingAndGlyphs">$9.50 of $20.00</text>
+<text x="39.2" y="1256.0" fill="#ececf0" xml:space="preserve" textLength="129.0" lengthAdjust="spacingAndGlyphs">On-demand usage</text>
+<text x="254.2" y="1256.0" fill="#ececf0" xml:space="preserve" textLength="94.6" lengthAdjust="spacingAndGlyphs">$3.50 spent</text>
+<text x="39.2" y="1276.0" fill="#8a8a96" xml:space="preserve" textLength="103.2" lengthAdjust="spacingAndGlyphs">limit $50.00</text>
+<rect x="39.2" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="47.8" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="56.4" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="65.0" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="73.6" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="82.2" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="90.8" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="99.4" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="108.0" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="116.6" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="125.2" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="133.8" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="142.4" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="151.0" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="159.6" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="168.2" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="176.8" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="185.4" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="194.0" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="202.6" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="211.2" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="219.8" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="228.4" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="237.0" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="245.6" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="254.2" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="262.8" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="271.4" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="280.0" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="288.6" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="297.2" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="305.8" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="314.4" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="323.0" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="331.6" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<rect x="340.2" y="1311.0" width="8.9" height="1" fill="#3e3e48"/>
+<text x="39.2" y="1336.0" fill="#ececf0" font-weight="700" xml:space="preserve" textLength="8.6" lengthAdjust="spacingAndGlyphs">r</text>
+<text x="47.8" y="1336.0" fill="#8a8a96" xml:space="preserve" textLength="94.6" lengthAdjust="spacingAndGlyphs"> refresh   </text>
+<text x="142.4" y="1336.0" fill="#ececf0" font-weight="700" xml:space="preserve" textLength="8.6" lengthAdjust="spacingAndGlyphs">q</text>
+<text x="151.0" y="1336.0" fill="#8a8a96" xml:space="preserve" textLength="51.6" lengthAdjust="spacingAndGlyphs"> close</text>
+<rect x="257.3" y="1324.0" width="2.4" height="15" rx="1" fill="#8a8a96"/>
+<text x="262.8" y="1336.0" fill="#8a8a96" xml:space="preserve" textLength="86.0" lengthAdjust="spacingAndGlyphs"> even pace</text>
 </g></svg>
